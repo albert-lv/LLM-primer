@@ -1,0 +1,36 @@
+id: jouppi2023-tpuv4
+arxiv_id: '2304.01433'
+title: 'TPU v4: An Optically Reconfigurable Supercomputer for Machine Learning with Hardware Support for Embeddings'
+year: 2023
+authors:
+- Norman P. Jouppi
+- George Kurian
+- Sheng Li
+- Peter Ma
+- Ming-Xing Tan
+- David Patterson
+- David A. Patterson
+- Andy Swing
+- Yuan Xue
+- Brian Yuan
+- James Laudon
+- Harshit Khaitan
+- Matthew Morrow
+- Chris Peterson
+- Jonathan Ross
+- Amir Salek
+- Shreyas Saxena
+- Brian Servies
+- Ralph Wittig
+- Cliff Young
+- Hao Wu
+tldr_zh: '揭秘 TPU v4 的互联设计：芯片间 3D 环面（torus）电交换互连 + 光电路交换（OCS）可重构上联，一个 pod 4096 芯片。与 GPU 阵营的 fat-tree 加 NVLink 路线形成鲜明对照，OCS 允许在运行中切换拓扑以适配不同模型形状，代表了一种网络先于拓扑定义的系统设计哲学。'
+tldr_en: 'Reveals the TPU v4 interconnect design: a 3D torus of electrical inter-chip links plus optically circuit-switched (OCS) reconfigurable uplinks in 4096-chip pods. A striking contrast to the GPU camp fat-tree plus NVLink approach: OCS can switch topology at runtime to fit different model shapes, representing a philosophy where the network defines the topology.'
+tags:
+- tpu
+- interconnect
+- optical-switching
+modules:
+- training
+domains:
+- architecture

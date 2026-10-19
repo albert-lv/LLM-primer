@@ -1,0 +1,31 @@
+id: jiang2024-megascale
+arxiv_id: '2402.15627'
+title: 'MegaScale: Scaling Large Language Model Training to More Than 10,000 GPUs'
+year: 2024
+authors:
+- Ziheng Jiang
+- Haibin Lin
+- Zhijian Liu
+- Qi Huang
+- Yu Chen
+- Xiaodong Lv
+- Yudong Wang
+- Ying Xu
+- Shang Yang
+- He Zhang
+- Jiamang Wang
+- Tiezhen Wang
+- Wenjie Liu
+- Bin Cui
+- Bo Zheng
+tldr_zh: '字节跳动 12288 卡训练大模型的生产实践全记录：双平面胖树网络设计、把故障当作常态的容错体系（自动诊断、快速回滚、冗余专家）、通信/计算/数据加载全链路 profiling。把 MFU 推到 55% 以上，首次把「万卡训练」的完整工程 SOP 公开成论文。'
+tldr_en: 'A full production record of training large models on 12288 GPUs at ByteDance: dual-plane fat-tree network design, a fault-tolerance system that treats failures as routine (auto diagnosis, fast rollback, redundant experts), and end-to-end profiling of communication, compute, and data loading. Pushes MFU above 55% and is the first paper to publish a complete engineering SOP for 10k-GPU training.'
+tags:
+- megascale
+- 10000-gpu
+- fault-tolerance
+- mfu
+modules:
+- training
+domains:
+- architecture

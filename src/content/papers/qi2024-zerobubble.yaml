@@ -1,0 +1,44 @@
+id: qi2024-zerobubble
+arxiv_id: '2401.10241'
+title: 'Zero Bubble Pipeline Parallelism'
+year: 2024
+authors:
+- Penghui Qi
+- Xingcheng Zhang
+- Zewei Yao
+- Zhewei Yao
+- Shang Yang
+- Meng Chen
+- Jiaxiang Wu
+- Xin Luo
+- Dongqi Cai
+- Zhipeng Zhang
+- Xiaokang Wang
+- Jianjian Sun
+- Zhan Ma
+- Xiaoyun Li
+- Jie Ren
+- Yong Guo
+- Mingyi Li
+- Sunghun Kim
+- Zhengzhong Liu
+- Linji Yang
+- Minjia Zhang
+- Xinle Ma
+- Zhiqiang Shen
+- Mingxuan Wang
+- Qipeng Guo
+- Guangting Mai
+- Dahua Lin
+- Chao Zhang
+tldr_zh: '把 backward 拆成「计算激活梯度（B）」和「计算参数梯度（W）」两步重新调度，让 W 的计算去填流水线气泡，实现接近零气泡的流水线并行，且在同等显存预算下吞吐优于 1F1B。证明流水线调度仍有结构性红利可挖。'
+tldr_en: 'Splits backward into activation-gradient (B) and weight-gradient (W) computations and reschedules them so W fills pipeline bubbles, achieving near-zero-bubble pipeline parallelism with better throughput than 1F1B under the same memory budget, proving there is still structural headroom in pipeline schedules.'
+tags:
+- pipeline-parallelism
+- zero-bubble
+modules:
+- training
+domains:
+- architecture
+prerequisites:
+- huang2019-gpipe

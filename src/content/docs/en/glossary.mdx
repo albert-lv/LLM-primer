@@ -49,7 +49,31 @@ updated: 2026-05-19
 - **Loss spike**: A sudden sharp increase in training loss.
 - **Gradient clipping**: Limiting gradient norms to prevent explosion.
 - **Mixed precision**: Accelerating training with FP16/BF16 alongside FP32.
+- **AdamW**: Adam with decoupled weight decay; the default LLM pretraining optimizer. See [Weight Update & Optimizers](/en/training/weight-update-and-optimizers/).
+- **Learning rate**: The step size of each parameter update; usually annealed over training.
+- **Warmup**: A linear ramp of the learning rate at the start of training to prevent early large steps from destabilizing it.
+- **WSD (Warmup-Stable-Decay)**: A constant-LR plateau plus a short final decay; friendly to mid-training forks.
+- **Gradient accumulation**: Accumulating gradients over several micro-batches before one update; effectively enlarges batch size.
+- **Muon**: An optimizer that orthogonalizes the momentum buffer; a new choice for hidden-layer matrices. See [Weight Update & Optimizers](/en/training/weight-update-and-optimizers/).
 - **Activation checkpointing**: Trading recomputation for reduced memory usage.
+
+## Training Systems
+
+- **Data parallelism (DP)**: Each GPU holds a full replica with the data split; gradients synchronized via all-reduce. See [Parallelism & Performance](/en/training/performance-optimization/).
+- **Tensor parallelism (TP)**: Split a layer's matrix multiplications across GPUs; densest communication, must stay inside the NVLink domain.
+- **Pipeline parallelism (PP)**: Split by layers and run stages in a pipeline; micro-batches amortize bubbles.
+- **ZeRO / FSDP**: Shard optimizer states, gradients, and parameters across the DP group so memory scales down with GPU count.
+- **Sequence parallelism (SP)**: Slice per-token activations along the sequence dimension, complementing TP.
+- **Context parallelism (CP)**: Distribute an ultra-long context as blocks across devices (e.g., Ring Attention).
+- **MFU**: Model FLOPs Utilization — actual throughput over hardware peak FLOPS.
+- **NVLink / NVSwitch**: Ultra-fast GPU interconnect and its switch silicon, forming the scale-up domain. See [Cluster Networking](/en/training/cluster-networking/).
+- **NVL72**: A rack-scale system with 72 GPUs sharing one NVLink domain.
+- **InfiniBand (IB)**: A natively lossless RDMA fabric, the mainstream scale-out choice in HPC.
+- **RoCE**: RDMA over Converged Ethernet — cheaper, but losslessness needs careful tuning.
+- **RDMA**: Remote Direct Memory Access, bypassing the CPU.
+- **NCCL**: NVIDIA Collective Communications Library, the de facto training standard.
+- **All-reduce / All-to-all**: Two collective primitives; the former sums gradients across all ranks, the latter exchanges distinct blocks pairwise (used in MoE dispatch/combine).
+- **DualPipe**: DeepSeek-V3's bidirectional pipeline schedule, nearly fully overlapping communication with compute.
 
 ## Inference
 

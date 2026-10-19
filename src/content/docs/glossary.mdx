@@ -49,7 +49,31 @@ updated: 2026-05-19
 - **Loss spike**：训练过程中损失突然急剧上升的现象。
 - **Gradient clipping**：限制梯度范数以防止爆炸。
 - **Mixed precision**：混合使用 FP16/BF16 与 FP32 加速训练。
+- **AdamW**：带解耦权重衰减的 Adam，LLM 预训练默认优化器；参见 [权重更新与优化器](/training/weight-update-and-optimizers/)。
+- **学习率（Learning rate）**：每次参数更新的步长，通常随训练逐渐衰减。
+- **Warmup**：训练初期线性爬升学习率的预热阶段，防早期大步长掀翻训练。
+- **WSD（Warmup-Stable-Decay）**：恒定学习率平台 + 末尾短程衰减的调度，便于随时分叉续训。
+- **梯度累积（Gradient accumulation）**：多个 micro-batch 累计一次更新，等效扩大 batch size。
+- **Muon**：对动量做正交化的优化器，隐藏层矩阵的新选择；参见 [权重更新与优化器](/training/weight-update-and-optimizers/)。
 - **Activation checkpointing**：用重计算换显存的技术。
+
+## 训练系统
+
+- **数据并行（DP）**：多卡各持完整模型、切分数据，梯度 all-reduce 同步；参见 [并行策略与性能优化](/training/performance-optimization/)。
+- **张量并行（TP）**：单层矩阵乘切到多卡，通信最密，必须绑 NVLink 域。
+- **流水线并行（PP）**：按层切段流水执行，靠 micro-batch 摊薄气泡。
+- **ZeRO / FSDP**：把优化器状态、梯度、参数切到数据并行组，显存随卡数近似线性下降。
+- **序列并行（SP）**：沿序列维切分逐 token 激活，与张量并行互补。
+- **上下文并行（CP）**：超长上下文按 block 分布到多卡（如 Ring Attention）。
+- **MFU**：Model FLOPs Utilization，实际吞吐占硬件峰值算力的比例。
+- **NVLink / NVSwitch**：GPU 间超高速互联及其交换芯片，构成 scale-up 域；参见 [集群网络与通信](/training/cluster-networking/)。
+- **NVL72**：72 张 GPU 共享一个 NVLink 域的机柜级系统。
+- **InfiniBand（IB）**：原生无损 RDMA 网络，超算主流 scale-out 方案。
+- **RoCE**：以太网上的 RDMA，成本更低但需精细调优无损性。
+- **RDMA**：绕过 CPU 的远程直接内存访问。
+- **NCCL**：NVIDIA 集合通信库，训练通信的事实标准。
+- **All-reduce / All-to-all**：两种集合通信原语，前者全员梯度求和，后者两两全交换（MoE dispatch/combine 用）。
+- **DualPipe**：DeepSeek-V3 的双向流水线调度，让通信与计算几乎完全重叠。
 
 ## 推理
 

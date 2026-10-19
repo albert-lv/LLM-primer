@@ -1,0 +1,23 @@
+id: jordan2024-muon
+arxiv_id: '2410.05258'
+title: 'Muon: An Optimizer for Hidden Layers'
+year: 2024
+authors:
+- Keller Jordan
+- Yuchen Jin
+- Vlado Boza
+- Jiacheng You
+- Franz Cesista
+- Laker Newhouse
+- Jeremy Bernstein
+tldr_zh: '提出 Muon：对动量做正交化（Newton-Schulz 迭代近似 UV^T）后再更新隐藏层矩阵，可理解为谱范数意义下的最速下降，让每层的更新「谱」大小一致。在 NanoGPT speedrun 上比调优后的 AdamW 快约 1.35 倍以上，成本仅为一次动量正交化，成为后 Adam 时代最受关注的优化器。'
+tldr_en: 'Introduces Muon: orthogonalize the momentum buffer (Newton-Schulz iteration approximating UV^T) before applying it to hidden-layer matrices, interpretable as steepest descent under the spectral norm so every layer update has consistent spectral magnitude. Over 1.35x faster than a tuned AdamW on the NanoGPT speedrun at the cost of one momentum orthogonalization, making it the most watched post-Adam optimizer.'
+tags:
+- optimizer
+- muon
+modules:
+- training
+domains:
+- pretraining
+prerequisites:
+- kingma2014-adam

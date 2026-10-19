@@ -1,0 +1,29 @@
+id: narayanan2021-megatronlm
+arxiv_id: '2104.04473'
+title: 'Efficient Large-Scale Language Model Training on GPU Clusters Using Megatron-LM'
+year: 2021
+authors:
+- Deepak Narayanan
+- Mohammad Shoeybi
+- Jared Casper
+- Patrick LeGresley
+- Mostofa Patwary
+- Vijay Korthikanti
+- Dmitri Vainbrand
+- Prethvi Kashinkunti
+- Julie Bernauer
+- Bryan Catanzaro
+- Amar Phanishayee
+- Matei Zaharia
+tldr_zh: 'Megatron-LM 系统论文：把 TP、流水线 1F1B、数据并行组合成完整配方，给出 3D 并行的放置原则（TP 绑在 NVLink 域内、PP 跨节点、DP 兜底）、交错式 1F1B 调度与流水线气泡分析，并在 3072 张 A100 上以 52.8% 峰值利用率训练 GPT-3 量级模型，定义了大集群训练的效率基线。'
+tldr_en: 'The Megatron-LM systems paper: composes TP, pipelined 1F1B, and data parallelism into a full recipe, giving placement rules for 3D parallelism (TP inside the NVLink domain, PP across nodes, DP everywhere), the interleaved 1F1B schedule, and pipeline bubble analysis; trains GPT-3-scale models on 3072 A100 GPUs at 52.8% of peak FLOPs, setting the efficiency baseline for large-cluster training.'
+tags:
+- 3d-parallelism
+- pipeline
+- megatron
+modules:
+- training
+domains:
+- architecture
+prerequisites:
+- shoeybi2019-megatron

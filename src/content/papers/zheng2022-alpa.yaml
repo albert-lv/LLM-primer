@@ -1,0 +1,26 @@
+id: zheng2022-alpa
+arxiv_id: '2201.12023'
+title: 'Alpa: Automating Inter- and Intra-Operator Parallelism for Distributed Deep Learning'
+year: 2022
+authors:
+- Lianmin Zheng
+- Zhuohan Li
+- Hao Zhang
+- Yonghao Zhuang
+- Zhifeng Chen
+- Yanping Huang
+- Yida Wang
+- Yuanzhong Xu
+- Danyang Zhuo
+- Eric P. Xing
+- Joseph E. Gonzalez
+- Ion Stoica
+tldr_zh: '第一个自动联合搜索算子内并行（类张量并行）与算子间并行（类流水线并行）的系统：把庞大的并行策略空间做层次化划分，用动态规划求解最优切分。在 GPT-3 规模模型上追平甚至超过专家手工调制的 3D 并行配置，把「人肉调并行」变成了一个编译器问题。'
+tldr_en: 'The first system to jointly automate intra-operator parallelism (tensor-parallel-like) and inter-operator parallelism (pipeline-parallel-like): it hierarchically partitions the enormous strategy space and solves for the optimal split with dynamic programming. Matches or beats hand-tuned expert 3D-parallel configurations at GPT-3 scale, turning manual parallelism tuning into a compiler problem.'
+tags:
+- auto-parallelism
+- compiler
+modules:
+- training
+domains:
+- architecture
